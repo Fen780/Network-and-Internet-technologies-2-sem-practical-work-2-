@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Трансформация и анимация</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="JavaScript/main.js"></script>
+    <script src="JavaScript/image.js"></script>
+    <script src="JavaScript/path.js"></script>
+  </head>
+  <body>
+    <form id="setting">
+      <div
+        style="
+          display: flex;
+          gap: 30px;
+          align-items: flex-start;
+          flex-wrap: wrap;
+        "
+      >
+        <div id="coordsBlock">
+          <b>Координаты рисунка</b><br />
+          <label for="cx">x: </label>
+          <input type="number" id="cx" value="300" max="600" min="0" />
+          <br />
+          <label for="cy">y: </label>
+          <input type="number" id="cy" value="300" max="600" min="0" />
+        </div>
+
+        <div id="scale">
+          <b>Масштаб</b><br />
+          <label for="sx">x: </label>
+          <input type="number" id="sx" value="1" step="0.1" />
+          <span class="animationOn" style="display: none">
+            <label for="sx_finish">до </label>
+            <input type="number" id="sx_finish" value="1.5" step="0.1" />
+          </span>
+          <br />
+
+          <label for="sy">y: </label>
+          <input type="number" id="sy" value="1" step="0.1" />
+          <span class="animationOn" style="display: none">
+            <label for="sy_finish">до </label>
+            <input type="number" id="sy_finish" value="1.5" step="0.1" />
+          </span>
+        </div>
+
+        <div id="rotate">
+          <b>Поворот</b><br />
+          <label for="angle">угол: </label>
+          <input type="number" id="angle" value="0" />
+        </div>
+
+        <div id="speedBlock" class="animationOn" style="display: none">
+          <b>Скорость анимации</b><br />
+          <label for="animationSpeed">скорость: </label>
+          <input
+            type="number"
+            id="animationSpeed"
+            value="1"
+            min="0"
+            step="0.1"
+          />
+        </div>
+      </div>
+
+      <p>
+        <input type="button" id="draw" value="Нарисовать" />
+        <input type="button" id="clear" value="Очистить" />
+      </p>
+
+      <p>
+        <input type="checkbox" id="animationOnBtn" />
+        <label for="animationOnBtn">Включить анимацию?</label>
+      </p>
+
+      <p>
+        <input
+          type="button"
+          id="animate"
+          value="Анимировать"
+          class="animationOn"
+          style="display: none"
+        />
+      </p>
+    </form>
+    <svg></svg>
+  </body>
+</html>
